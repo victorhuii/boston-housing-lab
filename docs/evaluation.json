@@ -1,0 +1,235 @@
+{
+  "summary": "506 historical observations; 404 training / 102 held-out rows. Model selected by five-fold training CV: forest.",
+  "table": [
+    [
+      "Model",
+      "Train MAE",
+      "CV MAE",
+      "Test MAE"
+    ],
+    [
+      "median",
+      6.687,
+      6.696,
+      5.959
+    ],
+    [
+      "tree",
+      1.97,
+      3.32,
+      2.641
+    ],
+    [
+      "forest",
+      1.055,
+      2.845,
+      2.211
+    ]
+  ],
+  "figure": "/docs/assets/evaluation.png",
+  "figure_alt": "Training versus cross-validation error and held-out model errors",
+  "source": {
+    "url": "https://raw.githubusercontent.com/scikit-learn/scikit-learn/1.1.3/sklearn/datasets/data/boston_house_prices.csv",
+    "sha256": "d98212636026544fc9b9c0f372e5f819872e6fa6fa757ab025efdda22180f2d6"
+  },
+  "environment": {
+    "python": "3.14.2",
+    "sklearn": "1.9.1",
+    "numpy": "2.4.2"
+  },
+  "seed": 42,
+  "excluded": [
+    "B",
+    "LSTAT"
+  ],
+  "features": [
+    "CRIM",
+    "ZN",
+    "INDUS",
+    "CHAS",
+    "NOX",
+    "RM",
+    "AGE",
+    "DIS",
+    "RAD",
+    "TAX",
+    "PTRATIO"
+  ],
+  "selected_model": "forest",
+  "models": [
+    {
+      "model": "median",
+      "parameters": {},
+      "cv_MAE": 6.696274691358025,
+      "cv_MAE_std": 0.5726238834621676,
+      "train": {
+        "MAE": 6.687128712871287,
+        "RMSE": 9.397079280813852,
+        "R2": -0.016480247276788207
+      },
+      "test": {
+        "MAE": 5.958823529411766,
+        "RMSE": 8.564243954360707,
+        "R2": -0.0001703355389923722
+      }
+    },
+    {
+      "model": "tree",
+      "parameters": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 5
+      },
+      "cv_MAE": 3.3195725872036057,
+      "cv_MAE_std": 0.46514074175421627,
+      "train": {
+        "MAE": 1.9699760333176175,
+        "RMSE": 3.5491727085857776,
+        "R2": 0.8550001915477926
+      },
+      "test": {
+        "MAE": 2.6409173669467787,
+        "RMSE": 4.003607018917319,
+        "R2": 0.7814258521630941
+      }
+    },
+    {
+      "model": "forest",
+      "parameters": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 1
+      },
+      "cv_MAE": 2.84476274691358,
+      "cv_MAE_std": 0.4087127669406335,
+      "train": {
+        "MAE": 1.0551064356435647,
+        "RMSE": 1.8169807993612705,
+        "R2": 0.9619973538553229
+      },
+      "test": {
+        "MAE": 2.211127450980392,
+        "RMSE": 3.757273720894644,
+        "R2": 0.8074951924563534
+      }
+    }
+  ],
+  "depth_curve": [
+    {
+      "depth": 2,
+      "leaf": 1,
+      "train_MAE": 3.8177089898200562,
+      "cv_MAE": 4.171353266931748
+    },
+    {
+      "depth": 2,
+      "leaf": 5,
+      "train_MAE": 3.8177089898200562,
+      "cv_MAE": 4.171353266931748
+    },
+    {
+      "depth": 4,
+      "leaf": 1,
+      "train_MAE": 2.6554576407030837,
+      "cv_MAE": 3.836680129479599
+    },
+    {
+      "depth": 4,
+      "leaf": 5,
+      "train_MAE": 2.8338213609336593,
+      "cv_MAE": 3.639990485300424
+    },
+    {
+      "depth": 8,
+      "leaf": 1,
+      "train_MAE": 1.0687088120232695,
+      "cv_MAE": 3.689242914336716
+    },
+    {
+      "depth": 8,
+      "leaf": 5,
+      "train_MAE": 2.1022029912323745,
+      "cv_MAE": 3.3213906434582037
+    },
+    {
+      "depth": null,
+      "leaf": 1,
+      "train_MAE": -0.0,
+      "cv_MAE": 3.797552469135802
+    },
+    {
+      "depth": null,
+      "leaf": 5,
+      "train_MAE": 1.9699411452256883,
+      "cv_MAE": 3.3195725872036057
+    }
+  ],
+  "training_ranges": {
+    "CRIM": {
+      "min": 0.00906,
+      "max": 88.9762,
+      "median": 0.26139
+    },
+    "ZN": {
+      "min": 0.0,
+      "max": 100.0,
+      "median": 0.0
+    },
+    "INDUS": {
+      "min": 0.74,
+      "max": 27.74,
+      "median": 8.56
+    },
+    "CHAS": {
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0
+    },
+    "NOX": {
+      "min": 0.385,
+      "max": 0.871,
+      "median": 0.538
+    },
+    "RM": {
+      "min": 3.863,
+      "max": 8.78,
+      "median": 6.21
+    },
+    "AGE": {
+      "min": 2.9,
+      "max": 100.0,
+      "median": 77.7
+    },
+    "DIS": {
+      "min": 1.1296,
+      "max": 12.1265,
+      "median": 3.17575
+    },
+    "RAD": {
+      "min": 1.0,
+      "max": 24.0,
+      "median": 5.0
+    },
+    "TAX": {
+      "min": 187.0,
+      "max": 711.0,
+      "median": 330.0
+    },
+    "PTRATIO": {
+      "min": 12.6,
+      "max": 22.0,
+      "median": 18.7
+    }
+  },
+  "split": {
+    "training": 404,
+    "test": 102,
+    "train_indices_sha256": "9b09a1aaa0c7e03bc3daf6ff649e24a0dd081eac57c50b7b51a8184d5d285d1e",
+    "test_indices_sha256": "e8c75f9825a72664c2b071a631266db1e98a2fc37d25e0c73b439967c269bf93"
+  },
+  "limitations": [
+    "Original historical Boston dataset, not the upstream notebook\u2019s modified three-feature/scaled dataset; scores are not directly comparable.",
+    "B and LSTAT excluded; remaining geographical/socioeconomic proxies and biased historical targets remain.",
+    "Random tract holdout does not establish temporal or geographic transportability.",
+    "MEDV is in historical thousands of dollars and is top-coded at 50.",
+    "The test split is evaluated once for each predeclared family, with no test-based tuning or winner selection."
+  ]
+}
