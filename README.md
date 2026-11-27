@@ -1,5 +1,9 @@
 # Boston Housing Lab
 
+<!-- project-navigation:start -->
+[Architecture](docs/ARCHITECTURE.md) · [Design choices](docs/DECISIONS.md) · [Portfolio](docs/PORTFOLIO.md)
+<!-- project-navigation:end -->
+
 An ethics-aware historical regression lab comparing a median baseline, decision tree and random forest with train-only model selection.
 
 ## Run locally
