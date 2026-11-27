@@ -1,0 +1,32 @@
+{
+  "repo": "boston-housing-lab",
+  "title": "Boston Housing Lab",
+  "summary": "Historical regression comparing a baseline, decision tree, and random forest with training-only cross-validation.",
+  "image": "docs/assets/evaluation.png",
+  "image_kind": "Generated result figure",
+  "architecture": "docs/ARCHITECTURE.md",
+  "portfolio": "docs/PORTFOLIO.md",
+  "ownership": "Independent educational study",
+  "evidence": "Single declared holdout and documented historical-data/proxy limitations.",
+  "limitation": "Retired, biased and top-coded historical dataset; teaching only, not a housing decision service.",
+  "output": "site",
+  "deployment_doc": "docs/DEPLOYMENT.md",
+  "decisions_doc": "docs/DECISIONS.md",
+  "decisions": [
+    [
+      "Historical ethics-aware teaching scope",
+      "Explain the dataset retirement, engineered racial variable and target limitations.",
+      "Excluding B and LSTAT does not remove biased history or remaining proxies."
+    ],
+    [
+      "Training-fold preprocessing and family selection",
+      "Keep test outcomes out of imputation and parameter selection.",
+      "Random tract holdout does not establish geographic or temporal transportability."
+    ],
+    [
+      "Baseline tree and forest comparison",
+      "Make overfitting, leaf regularization and bagging measurable.",
+      "Historical MEDV units are not modern property valuations."
+    ]
+  ]
+}
