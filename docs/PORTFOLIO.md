@@ -22,9 +22,10 @@ Independent implementation inspired by Sajal Sharma’s portfolio. Decision tree
 
 Selected for the local app using training-only CV: **forest**. 404 training rows and 102 untouched test rows; seed 42. MAE/RMSE units are historical thousands of dollars.
 
-## Resume wording
+## Resume bullets
 
-Built Boston Housing Lab, a reproducible local project demonstrating an ethics-aware historical regression lab comparing a median baseline, decision tree and random forest with train-only model selection. Use the numerical results above only with their dataset/evaluation limits; do not imply professional or live deployment outcomes.
+- Compared baseline, decision-tree and random-forest regressors on 506 historical observations using five-fold training-only cross-validation and a 102-row holdout.
+- Built an educational inference app and documented proxy-feature exclusions, target censoring and historical validity limits; recorded forest test MAE of 2.211 in original historical $1,000 units.
 
 ## Limits and attribution
 
