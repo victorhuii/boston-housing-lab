@@ -1,56 +1,35 @@
 # Deployment
 
-## Current public demo
+[Open the working application](https://boston-housing-lab.pages.dev). The hosted page runs the actual frozen forest on new inputs in the browser. It is no longer a recorded-only report.
 
-**Mode:** Recorded historical regression study.
+## Cloudflare Pages
 
-Published to Cloudflare Pages. HTML, required assets, security headers and missing-API 404 behavior were verified.
+- Root: repository root.
+- Build: `python3 scripts/build_demo.py`.
+- Output: `site`.
+- Backend, database, API keys and model training: none.
 
-[Open recorded demo](https://boston-housing-lab.pages.dev)
-
-The Pages package is a **recorded-results demo**, not the full interactive application. It displays existing evidence and engineering choices. It has no API, uploads, new inference, live scans, trading or saved user state. The original local application remains available through the README.
-
-## Cloudflare Pages settings
-
-| Setting | Value |
-| --- | --- |
-| Repository | `victorhuii/boston-housing-lab` |
-| Production branch | `main` |
-| Framework | None / custom |
-| Root directory | Repository root |
-| Build command | `python3 scripts/build_demo.py` |
-| Output directory | `site` |
-
-Connect this repository in Workers & Pages, select Pages and import the Git repository. The committed `wrangler.jsonc` records the output directory; no credentials or account IDs are committed. Cloudflare supplies the deployed URL after a successful build. Do not add a guessed `pages.dev` URL to the profile.
-
-For a direct upload after local checks:
+The build packages `browser/` and existing published evaluation evidence. `browser/model.json` is the derived numeric forest export. Do not publish `runtime/model.pkl`, raw data or a virtual environment. The visitor downloads the public numeric weights and evaluates the model locally.
 
 ```sh
+npm ci --ignore-scripts
+npm test
 python3 scripts/build_demo.py
 python3 scripts/check_demo.py
-npx wrangler pages project create --force boston-housing-lab --production-branch main
-npx wrangler pages deploy --force site --project-name boston-housing-lab
+npx wrangler pages deploy --force site --project-name boston-housing-lab --branch main
 ```
 
-The `--force` option here selects the existing Pages command path when recent Wrangler versions default to Workers migration; it does not bypass application checks or overwrite a project. Run the project-create command only for a new Pages project. Use the actual returned deployment URL. Git-connected Pages builds automatically from subsequent pushes; direct uploads must be repeated after changes. The `demo package` workflow validates and uploads a download-only artifact; it does not deploy or store a Cloudflare token.
+Direct-upload deployments require publishing again after source changes. The GitHub `demo package` workflow tests and packages the app; it does not store Cloudflare credentials. The `--force` flag selects Pages rather than Wrangler’s automatic Workers migration.
 
-## Full application hosting
+## Refreshing the public model
 
-**Backend:** Python/scikit-learn service for custom historical predictions.
+Export only from the trusted existing local checkpoint with `scripts/export_browser.py --checkpoint PATH`. This explicit development step requires the documented Python environment. It does not train, select or evaluate a new model. Review and commit the numeric model and Python-reference parity fixtures together. Normal Pages builds never deserialize a pickle or fetch training data.
 
-**Storage/jobs:** Trusted frozen model artifact; no database required.
+## Verification
 
-**Remaining public-service work:** The model is ignored and the server is loopback-only. Provision a trusted frozen artifact and bounded production inference adapter. Keep the retired-dataset limitations visible; this is not a present-day valuation service.
+- 400 generated/boundary-case predictions exactly match the frozen Python pipeline.
+- Invalid, excluded, nonfinite and out-of-range inputs are rejected.
+- A DOM test drives the actual form, changes RM and checks that a new prediction appears.
+- Static output checks cover links, asset sizes and headers.
 
-Static Pages does not execute the existing Python HTTP server or native C++ binaries. Reusing the local server with a public bind address is not sufficient production hardening. Use a supervised/containerized service for those runtimes, keep any secrets server-side, and enforce application-specific input/work limits. A Workers port would be a separate implementation and validation effort, not an automatic setting.
-
-## Release checks
-
-- Build/check the exact output directory; deploy only that directory.
-- Preserve ownership, source credits and historical/synthetic labels.
-- Verify returned HTTPS URL, expected assets, security headers and actual user paths after publishing.
-- For API-backed demos, test health, a real data request, exact-origin CORS and visible network errors.
-- Keep model artifacts, databases, raw datasets, credentials and private uploads outside the public static bundle.
-- Browser visual/audio/device QA was unavailable in this session. Automated checks do not establish that testing.
-
-References: [Cloudflare static HTML](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/), [build settings](https://developers.cloudflare.com/pages/configuration/build-configuration/), [headers](https://developers.cloudflare.com/pages/configuration/headers/), [asset limits](https://developers.cloudflare.com/pages/platform/limits/).
+The dataset is retired and biased; outputs remain historical teaching values, not current property valuations. The local Python implementation is retained for reproducibility. Browser visual/device QA is reported separately from the DOM and numerical checks.

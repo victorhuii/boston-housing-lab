@@ -32,3 +32,7 @@ Selected for the local app using training-only CV: **forest**. 404 training rows
 The Boston dataset was retired from scikit-learn because of ethical problems. This project explicitly studies those limits as well as model behavior. B (an engineered racial variable) and LSTAT are excluded; this does not remove discriminatory history, other proxies or biased outcomes. MEDV is top-coded and spatially correlated; random holdout results do not establish modern, geographic or temporal validity. This is a historical teaching tool, never a current housing valuation service.
 
 Inspired by [the upstream Boston notebook](https://github.com/sajal2692/data-science-portfolio/blob/main/boston_housing/boston_housing.ipynb), MIT, Sajal Sharma. Original Boston data is cached from the documented scikit-learn 1.1.3 historical mirror, not redistributed. [Dataset ethics/removal documentation](https://scikit-learn.org/1.1/modules/generated/sklearn.datasets.load_boston.html). Unlike the upstream modified three-feature/scaled dataset, this study uses original MEDV units and 11 retained features; scores are not directly comparable.
+
+## Hosted application
+
+[Try the live browser app](https://boston-housing-lab.pages.dev). Added an independent JavaScript inference implementation of the frozen 100-tree forest, with float32-compatible thresholds and 400 exact Python-parity cases. Visitors can enter new feature values without an inference backend or Python installation. The historical holdout metrics are unchanged; port parity is not a new accuracy evaluation.

@@ -1,10 +1,14 @@
 # Boston Housing Lab
 
 <!-- project-navigation:start -->
-[Architecture](docs/ARCHITECTURE.md) · [Design choices](docs/DECISIONS.md) · [Portfolio](docs/PORTFOLIO.md) · [Demo and deployment](docs/DEPLOYMENT.md) · [Recorded demo](https://boston-housing-lab.pages.dev)
+[Architecture](docs/ARCHITECTURE.md) · [Design choices](docs/DECISIONS.md) · [Portfolio](docs/PORTFOLIO.md) · [Demo and deployment](docs/DEPLOYMENT.md) · [Open app](https://boston-housing-lab.pages.dev)
 <!-- project-navigation:end -->
 
 An ethics-aware historical regression lab comparing a median baseline, decision tree and random forest with train-only model selection.
+
+## Use online
+
+[Open the working browser app](https://boston-housing-lab.pages.dev). Change any of the eleven feature inputs and run the frozen forest locally on your device. No account, Python installation or backend is required. The historical teaching limitations remain the same.
 
 ## Run locally
 
